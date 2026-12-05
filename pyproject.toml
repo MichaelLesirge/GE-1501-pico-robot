@@ -1,0 +1,55 @@
+# Two programs, two Pythons:
+#   robot/    MicroPython on the Pico. Copied to the board as-is (see README.md).
+#   station/  CPython on the laptop. Installed into the venv with `pip install -e .`,
+#             which also makes robot/shared importable as `shared`.
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robot-station"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["pygame-ce", "bleak", "mpremote"]
+
+[project.scripts]
+station = "station.app:main"
+
+[tool.setuptools]
+packages = ["station", "shared"]
+
+[tool.setuptools.package-dir]
+shared = "robot/shared"
+
+# ---------------------------------------------------------------- type checking
+# This config is the CPython side: station/ against the venv. MicroPython code
+# needs a different typeshed (its `time` has ticks_ms, its `machine` exists),
+# which pyright can't switch per folder, so robot/ is checked as its own
+# workspace folder with the MicroPico stubs (robot/.vscode/settings.json).
+# Open pico.code-workspace in VS Code to get both.
+[tool.pyright]
+include = ["station", "deploy.py"]
+ignore = ["robot", "practice"]
+extraPaths = ["robot"]  # for `shared`
+typeCheckingMode = "basic"
+venvPath = "."
+venv = ".venv"
+
+# ---------------------------------------------------------------- linting
+[tool.ruff]
+line-length = 120
+src = ["robot", "."]  # robot/'s modules import from its top level, as they do on the Pico
+
+[tool.ruff.lint]
+# https://docs.astral.sh/ruff/rules/
+# E/W pycodestyle, F pyflakes, I isort, N pep8-naming, B bugbear, SIM flake8-simplify
+select = ["E", "W", "F", "I", "N", "B", "SIM"]
+# E741: allow names like l, O, I. B007: allow unused loop variables. SIM102: allow nested ifs.
+ignore = ["E741", "B007", "SIM102"]
+
+[tool.ruff.lint.per-file-ignores]
+"robot/**" = ["SIM105"]  # MicroPython has no contextlib
+
+[tool.ruff.format]
+quote-style = "double"
