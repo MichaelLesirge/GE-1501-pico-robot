@@ -2,9 +2,10 @@
 
 Robot project for Cornerstone of Engineering 1 (GE 1501) at Northeastern University using Raspberry-Pi Pico microcontroller.
 
-<img height="300" alt="Photo of robot" src="https://github.com/user-attachments/assets/b3de8f20-ac90-4500-8847-6d59bb26021a" />
+<img width="420" alt="Photo of robot" src="https://github.com/user-attachments/assets/b3de8f20-ac90-4500-8847-6d59bb26021a" />
 
-<img height="290" alt="Screenshot of laptop, robot control station" src="https://github.com/user-attachments/assets/7aac0b17-6640-4083-b13d-29ace49c3f61" />
+<img width="380" alt="Screenshot of laptop, robot control station" src="https://github.com/user-attachments/assets/999d9b85-f521-4bba-8e60-930b2adf25a2" />
+
 
 
 This project consists of two programs that talk over Bluetooth (an HM-10 on the robot, BLE on the laptop). 
